@@ -1,0 +1,62 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "blueping"
+dynamic = ["version"]
+description = "Email inboxes for AI agents: the Blueping client for Python. One call gives an agent its own inbox; read mail as JSON, wait for verification codes (OTP), send and reply. Typed, with no dependencies."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Blueping" }]
+keywords = ["email", "email-api", "inbox", "ai-agents", "agent-email", "ai-agent-email", "email-for-ai-agents", "agent-inbox", "email-inbox", "inbound-email", "email-to-json", "verification-code", "otp", "webhooks", "mcp", "agent-skills", "blueping"]
+classifiers = [
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Topic :: Communications :: Email",
+  "Topic :: Software Development :: Libraries :: Python Modules",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://blueping.dev"
+Documentation = "https://blueping.dev/docs"
+Changelog = "https://blueping.dev/changelog"
+Issues = "https://blueping.dev/support"
+
+[project.scripts]
+blueping = "blueping.cli:main"
+
+[tool.hatch.version]
+path = "src/blueping/_version.py"
+
+# Core metadata 2.4 is what PyPI and twine accept everywhere today; newer hatchling defaults to 2.5.
+[tool.hatch.build.targets.wheel]
+packages = ["src/blueping"]
+core-metadata-version = "2.4"
+
+[tool.hatch.build.targets.sdist]
+include = ["src/blueping", "tests", "README.md", "LICENSE", "pyproject.toml"]
+exclude = ["tests/test_integration.py"]  # needs the private dev server
+core-metadata-version = "2.4"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
+markers = ["integration: talks to a local Blueping dev server, run with BLUEPING_INTEGRATION=1"]
+
+[tool.mypy]
+strict = true
+files = ["src/blueping"]
