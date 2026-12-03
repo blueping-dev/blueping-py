@@ -1,7 +1,7 @@
 ---
 name: blueping
 description: Give an AI agent its own email inbox with Blueping, through the API or the hosted MCP server: create an address in one call, wait for a verification code, one-time code or magic link, check whether an email arrived, read attachments such as invoices, send, reply in threads and forward. Use when an agent needs an email address of its own, signs up to a service that emails a code or a confirmation link, receives invoices, receipts or alerts, or reads and answers email in its own inbox.
-license: Proprietary
+license: MIT
 compatibility: Needs network access, and either a Blueping API key in BLUEPING_API_KEY or the hosted MCP server connected.
 ---
 
@@ -22,7 +22,7 @@ Blueping makes email inboxes for AI agents: one API call gives an agent its own 
 
 ## Access
 
-The `blueping` MCP tools, when connected, are already signed in. A key is there when `BLUEPING_API_KEY` is set or `~/.config/blueping/config.json` holds one. A key or a connection acts for one agent. An agent can sign itself up for an inbox, `POST /v1/signup` with no key: https://blueping.dev/agent-onboarding.md. Signing up is the person's decision when the key is for an account of their own: they approve in their own browser, and no key ever goes through a chat. Every way in: https://blueping.dev/auth.md
+The `blueping` MCP tools, when connected, are already signed in. A key is there when `BLUEPING_API_KEY` is set or `~/.config/blueping/config.json` holds one. A key or a connection acts for one agent. An agent can sign itself up for an inbox with `POST /v1/signup` and no key, as https://blueping.dev/agent-onboarding.md explains. Signing up is the person's decision when the key is for an account of their own: they approve in their own browser, and no key ever goes through a chat. Every way in: https://blueping.dev/auth.md
 
 The saved key loads without being printed:
 
@@ -32,7 +32,7 @@ export BLUEPING_API_KEY=$(sed -n 's/.*"api_key": "\([^"]*\)".*/\1/p' ~/.config/b
 
 ## Email tools
 
-The hosted MCP server is at https://blueping.dev/mcp: 10 tools by default, every tool at https://blueping.dev/mcp/all. Install lines for every client: https://blueping.dev/agents.md
+The hosted MCP server is at https://blueping.dev/mcp: 10 tools by default, and https://blueping.dev/mcp/all has every tool. Install lines for every client: https://blueping.dev/agents.md
 
 - `core`, always loaded: `create_inbox`, `wait_for_code`, `list_messages`, `read_message`, `send_email`, `reply_to_email`, `search_messages`, `list_inboxes`, `read_attachment`, `list_toolsets`.
 - `inboxes`, an inbox's details, its name, A2A and a new address: `get_inbox`, `update_inbox`, `rename_inbox`.

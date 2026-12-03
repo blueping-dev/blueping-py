@@ -149,7 +149,7 @@ class Blueping:
         with it claims the agent. ``client`` in the answer is ready to use.
         Never retried: a second call makes a second agent.
 
-            signed = Blueping.signup(name="Acme Support", owner_email="owner@acme.com")
+            signed = Blueping.signup(name="Acme Support", owner_email="owner@example.com")
             code = signed.client.wait_for_code(signed["inbox"]["id"], from_="service.example")
         """
         url = _http.normalize_base_url(base_url or _config.resolve(None, None).base_url) + "/v1/signup"

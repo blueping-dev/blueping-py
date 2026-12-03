@@ -11,7 +11,7 @@ An agent can have its own inbox, `username@blueping.dev`, in one call, with no k
 ```python
 from blueping import Blueping
 
-signed = Blueping.signup(name="Acme Support", owner_email="you@acme.com")
+signed = Blueping.signup(name="Acme Support", owner_email="you@example.com")
 # Keep signed["api_key"]: this is the only answer that shows it.
 client, inbox = signed.client, signed["inbox"]
 
@@ -43,10 +43,10 @@ The rest of the mailbox works the same way:
 from datetime import datetime, timedelta, timezone
 
 email = page["data"][0]
-client.messages.forward(email["id"], "accounting@acme.com", text="For the books.")
+client.messages.forward(email["id"], "accounting@example.com", text="For the books.")
 client.messages.label(email["id"], add=["invoices"])
 text = client.messages.attachment_text(email["id"], email["attachments"][0]["id"])["text"]  # what the file says
-client.drafts.create(inbox["id"], to="ana@acme.com", subject="Reminder", text="Tomorrow at 9.", send_at=datetime.now(timezone.utc) + timedelta(hours=1))
+client.drafts.create(inbox["id"], to="ana@example.com", subject="Reminder", text="Tomorrow at 9.", send_at=datetime.now(timezone.utc) + timedelta(hours=1))
 client.rules.add(inbox["id"], "receive", "block", "@spam.example")
 ```
 
