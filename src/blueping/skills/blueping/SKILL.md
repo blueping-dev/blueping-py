@@ -1,6 +1,6 @@
 ---
 name: blueping
-description: Give an AI agent its own email inbox with Blueping, through the API or the hosted MCP server: create an address in one call, wait for a verification code, one-time code or magic link, check whether an email arrived, read attachments such as invoices, send, reply in threads and forward. Use when an agent needs an email address of its own, signs up to a service that emails a code or a confirmation link, receives invoices, receipts or alerts, or reads and answers email in its own inbox.
+description: "Give an AI agent its own email inbox with Blueping, through the API or the hosted MCP server: create an address in one call, wait for a verification code, one-time code or magic link, check whether an email arrived, read attachments such as invoices, send, reply in threads and forward. Use when an agent needs an email address of its own, signs up to a service that emails a code or a confirmation link, receives invoices, receipts or alerts, or reads and answers email in its own inbox."
 license: MIT
 compatibility: Needs network access, and either a Blueping API key in BLUEPING_API_KEY or the hosted MCP server connected.
 ---
